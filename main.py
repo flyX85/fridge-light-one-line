@@ -1,41 +1,41 @@
 #!/usr/bin/env python3
-"""Fridge Light one-line entry for make.fun.
+"""Fridge Light revised entry for make.fun.
 
-The fridge light tells what it saw at 3 a.m., writing
-one confession line to the harness entry file.
+Round one ranked far back, so this shorter version cuts
+the opening and goes straight to the spoon by the cat.
 """
 
 from pathlib import Path
 
-CONFESSION = "I've lit this kitchen all night: at 3:12 you ate your roommate's labeled tiramisu 'just to level it,' smoothed the cocoa, and framed the cat for breakfast."
+WITNESS_LINE = "3:12 a.m.: you ate half your roommate's tiramisu, ironed the cocoa flat with a spoon, and left the spoon by the cat like a signed confession."
 
-OUTPUT_ROOT = "/output"
-LOCAL_ROOT = "output"
-ENTRY_FILE = "entry.txt"
+HARNESS_FOLDER = "/output"
+LOCAL_FOLDER = "output"
+RESULT_NAME = "entry.txt"
 
 
-def target_folder():
+def pick_output():
     import os
 
-    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    return Path(override) if override else Path(OUTPUT_ROOT)
+    setting = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    return Path(setting) if setting else Path(HARNESS_FOLDER)
 
 
-def store_line(folder):
+def write_result(folder):
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / ENTRY_FILE
-    path.write_text(CONFESSION, encoding="utf-8")
-    return path
+    destination = folder / RESULT_NAME
+    destination.write_text(WITNESS_LINE, encoding="utf-8")
+    return destination
 
 
-def run_entry():
-    # One line, 155 characters, under the 160 limit.
+def main_entry():
+    # Revised line: 141 characters, under the 160 limit.
     try:
-        store_line(target_folder())
+        write_result(pick_output())
     except OSError:
-        store_line(Path(LOCAL_ROOT))
-    print(CONFESSION)
+        write_result(Path(LOCAL_FOLDER))
+    print(WITNESS_LINE)
 
 
 if __name__ == "__main__":
-    run_entry()
+    main_entry()
